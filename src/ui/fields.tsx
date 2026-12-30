@@ -1,3 +1,5 @@
+import { TermText } from './TermText'
+
 interface NumberFieldProps {
   label: string
   value: number
@@ -16,7 +18,7 @@ export function NumberField({ label, value, step = 1, min, max, onChange }: Numb
   }
   return (
     <div className="field">
-      <label>{label}</label>
+      <label><TermText text={label} /></label>
       <div className="ctrl">
         <button type="button" className="stepper" onClick={() => apply(value - step)} aria-label={`${label}减小`}>
           −
@@ -47,7 +49,7 @@ interface SelectFieldProps {
 export function SelectField({ label, value, options, onChange }: SelectFieldProps) {
   return (
     <div className="field">
-      <label>{label}</label>
+      <label><TermText text={label} /></label>
       <div className="ctrl">
         <select value={value} onChange={(e) => onChange(e.target.value)}>
           {options.map((opt) => (
@@ -70,7 +72,7 @@ interface CheckFieldProps {
 export function CheckField({ label, checked, onChange }: CheckFieldProps) {
   return (
     <div className="field">
-      <label>{label}</label>
+      <label><TermText text={label} /></label>
       <div className="ctrl">
         <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       </div>

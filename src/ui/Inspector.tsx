@@ -13,6 +13,7 @@ import {
 import type { WorkbenchState } from '../engine/params'
 import { isBoltPart, isGearPart } from '../engine'
 import { CheckField, NumberField, SelectField } from './fields'
+import { TermText } from './TermText'
 
 interface Props {
   state: WorkbenchState
@@ -37,7 +38,7 @@ export function Inspector({ state, onChange, onOpenKA, className }: Props) {
           <NumberField label="功率 P (kW)" value={p.P} step={0.1} min={0.1} onChange={(P) => set({ P })} />
           <NumberField label="转速 n₁ (r/min)" value={p.n1} step={10} min={1} onChange={(n1) => set({ n1 })} />
           <div className="field">
-            <label>工况系数 K_A</label>
+            <label><TermText text="工况系数 K_A" /></label>
             <div className="ka-row">
               <input
                 type="number"
@@ -110,7 +111,7 @@ export function Inspector({ state, onChange, onOpenKA, className }: Props) {
           <NumberField label="轴向载荷 F (N)" value={p.F} step={50} min={1} onChange={(F) => set({ F })} />
           <NumberField label="转速 n (r/min)" value={p.n} step={10} min={1} onChange={(n) => set({ n })} />
           <div className="field">
-            <label>工况系数 K_A</label>
+            <label><TermText text="工况系数 K_A" /></label>
             <div className="ka-row">
               <input type="number" step={0.05} min={1} max={2.25} value={p.KA} onChange={(e) => set({ KA: Number(e.target.value) })} />
               <button type="button" className="btn" onClick={onOpenKA}>查 K_A 表</button>
@@ -154,7 +155,7 @@ export function Inspector({ state, onChange, onOpenKA, className }: Props) {
           <NumberField label="轴向载荷 F (N)" value={p.F} step={100} min={1} onChange={(F) => set({ F })} />
           <NumberField label="转速 n (r/min)" value={p.n} step={5} min={1} onChange={(n) => set({ n })} />
           <div className="field">
-            <label>工况系数 K_A</label>
+            <label><TermText text="工况系数 K_A" /></label>
             <div className="ka-row">
               <input type="number" step={0.05} min={1} max={2.25} value={p.KA} onChange={(e) => set({ KA: Number(e.target.value) })} />
               <button type="button" className="btn" onClick={onOpenKA}>查 K_A 表</button>
@@ -239,7 +240,7 @@ export function Inspector({ state, onChange, onOpenKA, className }: Props) {
             </>
           )}
           <div className="field">
-            <label>工况系数 K_A</label>
+            <label><TermText text="工况系数 K_A" /></label>
             <div className="ka-row">
               <input type="number" step={0.05} min={1} max={2.25} value={p.KA} onChange={(e) => set({ KA: Number(e.target.value) })} />
               <button type="button" className="btn" onClick={onOpenKA}>查 K_A 表</button>

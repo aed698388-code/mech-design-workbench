@@ -1,5 +1,6 @@
 import type { CalcResult } from '../engine/types'
 import type { WorkbenchState } from '../engine/params'
+import { TermText } from './TermText'
 
 interface Props {
   state: WorkbenchState
@@ -21,18 +22,19 @@ export function Dock({ state, result, onChange }: Props) {
         <button type="button" className={`tab ${tab === 'notes' ? 'active' : ''}`} onClick={() => onChange({ ...state, ui: { ...state.ui, dockTab: 'notes' } })}>
           公式依据与说明
         </button>
+        <span className="dock-hint">虚线名词可单击或右键查看解释</span>
       </div>
       <div className="dock-body">
         {tab === 'steps' &&
           result.steps.map((step) => (
             <article key={step.id} className="step">
-              <h3>{step.title}</h3>
-              <div className="formula">{step.formula}</div>
-              <div className="subst">{step.substitution}</div>
+              <h3><TermText text={step.title} /></h3>
+              <div className="formula"><TermText text={step.formula} /></div>
+              <div className="subst"><TermText text={step.substitution} /></div>
               <div className={`result-line ${step.status === 'pass' ? 'pass' : step.status === 'fail' ? 'fail' : ''}`}>
-                {step.result} {step.unit}
+                <TermText text={`${step.result} ${step.unit}`} />
               </div>
-              {step.note && <div className="note">{step.note}</div>}
+              {step.note && <div className="note"><TermText text={step.note} /></div>}
             </article>
           ))}
         {tab === 'specs' && (
@@ -43,7 +45,7 @@ export function Dock({ state, result, onChange }: Props) {
             <tbody>
               {result.specs.map((row) => (
                 <tr key={row.key}>
-                  <td>{row.label}</td>
+                  <td><TermText text={row.label} /></td>
                   <td>{row.value}</td>
                   <td>{row.unit}</td>
                 </tr>
@@ -54,8 +56,8 @@ export function Dock({ state, result, onChange }: Props) {
         {tab === 'notes' &&
           result.notes.map((note) => (
             <article key={note.title} className="note-card">
-              <h3>{note.title}</h3>
-              <p>{note.body}</p>
+              <h3><TermText text={note.title} /></h3>
+              <p><TermText text={note.body} /></p>
               <div className="src">{note.source}</div>
             </article>
           ))}

@@ -9,6 +9,7 @@ import { loadState, saveState } from './state/persist'
 import { Dock } from './ui/Dock'
 import { Inspector } from './ui/Inspector'
 import { KAModal, StandardsModal } from './ui/Modals'
+import { GlossaryProvider, TermText } from './ui/TermText'
 
 function applyKA(state: WorkbenchState, ka: number, prime: number, driven: number): WorkbenchState {
   const ui = { ...state.ui, kaPrime: prime, kaDriven: driven }
@@ -74,6 +75,7 @@ export default function App() {
   const zoom = state.ui.zoom
 
   return (
+    <GlossaryProvider>
     <div className="app-shell">
       <header className="topbar">
         <button type="button" className="icon-btn" onClick={() => setLeftOpen(true)} aria-label="打开零件库">☰</button>
@@ -127,7 +129,7 @@ export default function App() {
             <div className="margins">
               {result.margins.map((m) => (
                 <span key={m.label} className={`margin ${m.ok ? '' : 'bad'}`}>
-                  {m.label} {m.value}
+                  <TermText text={`${m.label} ${m.value}`} />
                 </span>
               ))}
             </div>
@@ -194,5 +196,6 @@ export default function App() {
         ))}
       </div>
     </div>
+    </GlossaryProvider>
   )
 }

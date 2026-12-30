@@ -16,6 +16,7 @@ import {
 } from '../engine/tables'
 import type { WorkbenchState } from '../engine/params'
 import { isBoltPart, isGearPart } from '../engine'
+import { TermText } from './TermText'
 
 interface KAProps {
   state: WorkbenchState
@@ -28,12 +29,12 @@ export function KAModal({ state, onClose, onApply }: KAProps) {
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-labelledby="ka-title">
         <header>
-          <h2 id="ka-title">工况系数 K_A 表</h2>
+          <h2 id="ka-title"><TermText text="工况系数 K_A 表" /></h2>
           <button type="button" className="btn" onClick={onClose}>关闭</button>
         </header>
         <div className="body">
           <p className="ka-help">
-            按濮良贵《机械设计》第十版，K_A 由原动机特性与工作机载荷特性确定。单击单元格即可写入当前计算。
+            <TermText text="按濮良贵《机械设计》第十版，工况系数 K_A 由原动机特性与工作机载荷特性确定。单击单元格即可写入当前计算。" />
           </p>
           <table className="ka-grid">
             <thead>
@@ -127,7 +128,7 @@ export function StandardsModal({ state, onClose, onChange }: StdProps) {
           )}
           {tab === 'materials' && (
             <table className="lookup">
-              <thead><tr><th>材料</th><th>热处理</th><th>硬度</th><th>σ_Hlim</th><th>σ_Flim</th></tr></thead>
+              <thead><tr><th>材料</th><th>热处理</th><th>硬度</th><th><TermText text="σ_Hlim" /></th><th><TermText text="σ_Flim" /></th></tr></thead>
               <tbody>
                 {GEAR_MATERIALS.map((m) => (
                   <tr key={m.id} className="clickable" onClick={() => applyGear({ mat1: m.id })}>
@@ -139,7 +140,7 @@ export function StandardsModal({ state, onClose, onChange }: StdProps) {
           )}
           {tab === 'yfa' && (
             <table className="lookup">
-              <thead><tr><th>z 或 z_v</th><th>Y_Fa</th><th>Y_Sa</th></tr></thead>
+              <thead><tr><th><TermText text="z 或 z_v" /></th><th><TermText text="Y_Fa" /></th><th><TermText text="Y_Sa" /></th></tr></thead>
               <tbody>
                 {YFA_YSA_TABLE.map((r) => (
                   <tr key={r.z}><td>{r.z}</td><td>{r.yFa}</td><td>{r.ySa}</td></tr>
@@ -149,7 +150,7 @@ export function StandardsModal({ state, onClose, onChange }: StdProps) {
           )}
           {tab === 'ball' && (
             <table className="lookup">
-              <thead><tr><th>型号</th><th>d₀</th><th>P_h</th><th>D_w</th><th>C_a / kN</th><th>C_0a / kN</th></tr></thead>
+              <thead><tr><th>型号</th><th><TermText text="d₀" /></th><th><TermText text="P_h" /></th><th>D_w</th><th><TermText text="C_a / kN" /></th><th><TermText text="C_0a / kN" /></th></tr></thead>
               <tbody>
                 {BALL_SCREW_SPECS.map((s) => (
                   <tr
@@ -181,7 +182,7 @@ export function StandardsModal({ state, onClose, onChange }: StdProps) {
           )}
           {tab === 'grade' && (
             <table className="lookup">
-              <thead><tr><th>性能等级</th><th>σ_b / MPa</th><th>σ_s / MPa</th></tr></thead>
+              <thead><tr><th><TermText text="性能等级" /></th><th><TermText text="σ_b / MPa" /></th><th><TermText text="σ_s / MPa" /></th></tr></thead>
               <tbody>
                 {BOLT_GRADES.map((g) => (
                   <tr
