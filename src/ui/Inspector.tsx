@@ -14,6 +14,7 @@ import type { WorkbenchState } from '../engine/params'
 import { isBoltPart, isGearPart } from '../engine'
 import { CheckField, NumberField, SelectField } from './fields'
 import { TermText } from './TermText'
+import { MoreInspector } from './InspectorMore'
 
 interface Props {
   state: WorkbenchState
@@ -273,5 +274,5 @@ export function Inspector({ state, onChange, onOpenKA, className }: Props) {
     )
   }
 
-  return null
+  return <MoreInspector state={state} onChange={onChange} onOpenKA={onOpenKA} className={className} />
 }

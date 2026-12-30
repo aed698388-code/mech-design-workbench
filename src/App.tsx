@@ -24,6 +24,12 @@ function applyKA(state: WorkbenchState, ka: number, prime: number, driven: numbe
     const id = state.partId
     return { ...state, ui, bolts: { ...state.bolts, [id]: { ...state.bolts[id], KA: ka } } }
   }
+  if (state.partId === 'shaft') return { ...state, ui, shaft: { ...state.shaft, KA: ka } }
+  if (state.partId === 'ball-bearing') return { ...state, ui, bearing: { ...state.bearing, KA: ka } }
+  if (state.partId === 'parallel-key') return { ...state, ui, key: { ...state.key, KA: ka } }
+  if (state.partId === 'v-belt') return { ...state, ui, belt: { ...state.belt, KA: ka } }
+  if (state.partId === 'roller-chain') return { ...state, ui, chain: { ...state.chain, KA: ka } }
+  if (state.partId === 'worm-gear') return { ...state, ui, worm: { ...state.worm, KA: ka } }
   return { ...state, ui }
 }
 
@@ -39,6 +45,13 @@ function resetCurrent(state: WorkbenchState): WorkbenchState {
     const id = state.partId
     return { ...state, bolts: { ...state.bolts, [id]: fresh.bolts[id] } }
   }
+  if (state.partId === 'shaft') return { ...state, shaft: fresh.shaft }
+  if (state.partId === 'ball-bearing') return { ...state, bearing: fresh.bearing }
+  if (state.partId === 'parallel-key') return { ...state, key: fresh.key }
+  if (state.partId === 'v-belt') return { ...state, belt: fresh.belt }
+  if (state.partId === 'roller-chain') return { ...state, chain: fresh.chain }
+  if (state.partId === 'worm-gear') return { ...state, worm: fresh.worm }
+  if (state.partId === 'compression-spring') return { ...state, spring: fresh.spring }
   return state
 }
 
@@ -48,6 +61,9 @@ export default function App() {
   const [stdOpen, setStdOpen] = useState(false)
   const [leftOpen, setLeftOpen] = useState(false)
   const [rightOpen, setRightOpen] = useState(false)
+  const [openCats, setOpenCats] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(CATEGORIES.map((cat) => [cat.id, true])),
+  )
   const result = useMemo(() => calculateActive(state), [state])
   const meta = partMeta(state.partId)
 
@@ -70,11 +86,19 @@ export default function App() {
 
   const setPart = (partId: PartId) => {
     setState((prev) => ({ ...prev, partId }))
+    const category = partMeta(partId).category
+    setOpenCats((prev) => ({ ...prev, [category]: true }))
     setLeftOpen(false)
   }
 
   const zoom = state.ui.zoom
-  const glossaryContext = isGearPart(state.partId) ? 'gear' : isBoltPart(state.partId) ? 'bolt' : 'screw'
+  const glossaryContext = isGearPart(state.partId) || state.partId === 'worm-gear'
+    ? 'gear'
+    : isBoltPart(state.partId)
+      ? 'bolt'
+      : state.partId === 'ball-screw' || state.partId === 'trapezoidal-screw'
+        ? 'screw'
+        : 'any'
 
   return (
     <GlossaryProvider context={glossaryContext}>
@@ -104,25 +128,38 @@ export default function App() {
       <div className="workspace">
         <nav className={`sidebar ${leftOpen ? 'open' : ''}`}>
           <div className="side-title">零件库</div>
-          {CATEGORIES.map((cat) => (
-            <div key={cat.id}>
-              <div className="cat-label">{cat.name}</div>
-              {PARTS.filter((p) => p.category === cat.id).map((part) => (
+          {CATEGORIES.map((cat) => {
+            const open = openCats[cat.id] !== false
+            const parts = PARTS.filter((p) => p.category === cat.id)
+            return (
+              <div key={cat.id} className="cat-block">
                 <button
-                  key={part.id}
                   type="button"
-                  className={`part-item ${state.partId === part.id ? 'active' : ''}`}
-                  onClick={() => setPart(part.id)}
+                  className="cat-toggle"
+                  aria-expanded={open}
+                  onClick={() => setOpenCats((prev) => ({ ...prev, [cat.id]: !open }))}
                 >
-                  <PartSilhouette id={part.id} />
-                  <span>
-                    <div className="name">{part.name}</div>
-                    <div className="code">{part.gb}</div>
-                  </span>
+                  <span>{cat.name}</span>
+                  <span className="cat-count">{parts.length}</span>
+                  <span className="cat-chevron" aria-hidden>{open ? '▾' : '▸'}</span>
                 </button>
-              ))}
-            </div>
-          ))}
+                {open && parts.map((part) => (
+                  <button
+                    key={part.id}
+                    type="button"
+                    className={`part-item ${state.partId === part.id ? 'active' : ''}`}
+                    onClick={() => setPart(part.id)}
+                  >
+                    <PartSilhouette id={part.id} />
+                    <span>
+                      <div className="name">{part.name}</div>
+                      <div className="code">{part.gb}</div>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )
+          })}
         </nav>
 
         <main className="center">

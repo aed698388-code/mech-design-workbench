@@ -1,5 +1,14 @@
 import type { CalcResult } from '../engine/types'
 import { gearOutlinePath, polar } from './gearPath'
+import {
+  BearingDrawing,
+  BeltDrawing,
+  ChainDrawing,
+  KeyDrawing,
+  ShaftDrawing,
+  SpringDrawing,
+  WormDrawing,
+} from './MoreDrawings'
 
 interface Props {
   result: CalcResult
@@ -594,6 +603,13 @@ export function PartDrawing({ result, showDims, showCenterlines }: Props) {
       {(result.partId === 'hex-bolt' || result.partId === 'socket-cap' || result.partId === 'countersunk') && (
         <Bolt result={result} showDims={showDims} showCenterlines={showCenterlines} />
       )}
+      {result.partId === 'shaft' && <ShaftDrawing result={result} showDims={showDims} showCenterlines={showCenterlines} />}
+      {result.partId === 'ball-bearing' && <BearingDrawing result={result} showDims={showDims} showCenterlines={showCenterlines} />}
+      {result.partId === 'parallel-key' && <KeyDrawing result={result} showDims={showDims} showCenterlines={showCenterlines} />}
+      {result.partId === 'v-belt' && <BeltDrawing result={result} showDims={showDims} showCenterlines={showCenterlines} />}
+      {result.partId === 'roller-chain' && <ChainDrawing result={result} showDims={showDims} showCenterlines={showCenterlines} />}
+      {result.partId === 'worm-gear' && <WormDrawing result={result} showDims={showDims} showCenterlines={showCenterlines} />}
+      {result.partId === 'compression-spring' && <SpringDrawing result={result} showDims={showDims} showCenterlines={showCenterlines} />}
     </svg>
   )
 }

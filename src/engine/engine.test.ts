@@ -1,7 +1,31 @@
 import { describe, expect, it } from 'vitest'
 import { calculateBolt, recommendSmallestBolt } from './bolts'
 import { calculateGear } from './gears'
-import { DEFAULT_BALL, DEFAULT_BEVEL, DEFAULT_BOLT, DEFAULT_GEAR, DEFAULT_HELICAL, DEFAULT_TRAPEZOIDAL } from './params'
+import {
+  calculateBearing,
+  calculateBelt,
+  calculateChain,
+  calculateKey,
+  calculateShaft,
+  calculateSpring,
+  calculateWorm,
+} from './more'
+import { keySection } from './moreTables'
+import {
+  DEFAULT_BALL,
+  DEFAULT_BEARING,
+  DEFAULT_BELT,
+  DEFAULT_BEVEL,
+  DEFAULT_BOLT,
+  DEFAULT_CHAIN,
+  DEFAULT_GEAR,
+  DEFAULT_HELICAL,
+  DEFAULT_KEY,
+  DEFAULT_SHAFT,
+  DEFAULT_SPRING,
+  DEFAULT_TRAPEZOIDAL,
+  DEFAULT_WORM,
+} from './params'
 import { calculateBallScrew, calculateTrapezoidalScrew } from './screws'
 import {
   BALL_SCREW_SPECS,
@@ -147,5 +171,69 @@ describe('bolt engine', () => {
     const r = calculateBolt('countersunk', { ...DEFAULT_BOLT, d: 10 })
     expect(Number(r.drawing.dk)).toBe(20)
     expect(Number(r.drawing.k)).toBe(5.5)
+  })
+})
+
+describe('shaft, bearing, key, belt, chain, worm and spring engines', () => {
+  it('sizes a transmission shaft from torque, bending and torsion', () => {
+    const r = calculateShaft(DEFAULT_SHAFT)
+    expect(r.partId).toBe('shaft')
+    expect(Number(r.drawing.dMin)).toBeGreaterThan(0)
+    expect(r.steps.map((s) => s.id)).toEqual(expect.arrayContaining(['T', 'dmin', 'sigma', 'phi']))
+    expect(r.pass).toBe(true)
+    const thin = calculateShaft({ ...DEFAULT_SHAFT, d: 12 })
+    expect(thin.pass).toBe(false)
+  })
+
+  it('checks deep-groove ball bearing life and static safety', () => {
+    const r = calculateBearing(DEFAULT_BEARING)
+    expect(r.drawing.model).toBe('6208')
+    expect(Number(r.drawing.d)).toBe(40)
+    expect(r.steps.map((s) => s.id)).toEqual(expect.arrayContaining(['P', 'life', 'static']))
+    const overloaded = calculateBearing({ ...DEFAULT_BEARING, Fr: 20000, requiredHours: 20000 })
+    expect(overloaded.pass).toBe(false)
+  })
+
+  it('selects a parallel key section from shaft diameter', () => {
+    expect(keySection(35)).toEqual({ b: 10, h: 8 })
+    const r = calculateKey(DEFAULT_KEY)
+    expect(r.drawing.b).toBe(10)
+    expect(Number(r.drawing.l)).toBe(40)
+    expect(r.pass).toBe(true)
+    const short = calculateKey({ ...DEFAULT_KEY, L: 18, P: 20 })
+    expect(short.pass).toBe(false)
+  })
+
+  it('selects V-belt length, wrap angle and belt count', () => {
+    const r = calculateBelt(DEFAULT_BELT)
+    expect(r.drawing.type).toBe('A')
+    expect(Number(r.drawing.Ld)).toBeGreaterThan(0)
+    expect(Number(r.drawing.z)).toBeGreaterThanOrEqual(1)
+    expect(r.steps.map((s) => s.id)).toEqual(expect.arrayContaining(['Pd', 'v', 'Ld', 'alpha', 'z']))
+  })
+
+  it('selects odd small-sprocket teeth and even chain links', () => {
+    const r = calculateChain(DEFAULT_CHAIN)
+    expect(Number(r.drawing.z1) % 2).toBe(1)
+    expect(Number(r.drawing.Lp) % 2).toBe(0)
+    expect(r.drawing.chain).toBe('12A')
+    const fast = calculateChain({ ...DEFAULT_CHAIN, n1: 4000 })
+    expect(fast.pass).toBe(false)
+  })
+
+  it('computes worm geometry, efficiency and strength checks', () => {
+    const r = calculateWorm(DEFAULT_WORM)
+    expect(Number(r.drawing.d1)).toBeCloseTo(DEFAULT_WORM.m * DEFAULT_WORM.q, 6)
+    expect(Number(r.drawing.a)).toBeCloseTo((DEFAULT_WORM.m * (DEFAULT_WORM.q + DEFAULT_WORM.z2)) / 2, 6)
+    expect(r.steps.map((s) => s.id)).toEqual(expect.arrayContaining(['geo', 'gamma', 'eta', 'sigmaH', 'sigmaF']))
+    expect(r.pass).toBe(true)
+  })
+
+  it('checks compression spring index, shear stress and stability', () => {
+    const r = calculateSpring(DEFAULT_SPRING)
+    expect(Number(r.specs.find((s) => s.key === 'C')?.value)).toBeCloseTo(DEFAULT_SPRING.D / DEFAULT_SPRING.d, 2)
+    expect(r.pass).toBe(true)
+    const weak = calculateSpring({ ...DEFAULT_SPRING, d: 2, F: 800 })
+    expect(weak.pass).toBe(false)
   })
 })

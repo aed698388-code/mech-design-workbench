@@ -73,5 +73,65 @@ export function PartSilhouette({ id }: { id: PartId }) {
           <path d="M15.2 19.5h5.6M15.2 23h5.6M15.2 26.5h5.6" stroke={stroke} strokeWidth="1" />
         </svg>
       )
+    case 'worm-gear':
+      return (
+        <svg viewBox="0 0 36 36" className="sil" aria-hidden>
+          <circle cx="18" cy="22" r="8.5" fill="none" stroke={stroke} strokeWidth="1.3" />
+          <rect x="5" y="8" width="26" height="6" rx="1" fill="none" stroke={stroke} strokeWidth="1.2" />
+          <path d="M8 9.5c2 1.6 4 1.6 6 0s4-1.6 6 0 4 1.6 6 0" fill="none" stroke={stroke} strokeWidth="1" />
+        </svg>
+      )
+    case 'v-belt':
+      return (
+        <svg viewBox="0 0 36 36" className="sil" aria-hidden>
+          <circle cx="11" cy="18" r="5.5" fill="none" stroke={stroke} strokeWidth="1.3" />
+          <circle cx="25" cy="18" r="7.5" fill="none" stroke={stroke} strokeWidth="1.3" />
+          <path d="M11 12.5h14M11 23.5h14" stroke={stroke} strokeWidth="1.2" />
+        </svg>
+      )
+    case 'roller-chain':
+      return (
+        <svg viewBox="0 0 36 36" className="sil" aria-hidden>
+          <circle cx="11" cy="18" r="5.2" fill="none" stroke={stroke} strokeWidth="1.3" />
+          <circle cx="25" cy="18" r="7.2" fill="none" stroke={stroke} strokeWidth="1.3" />
+          <path d="M11 12.6h14M11 23.4h14" stroke={stroke} strokeWidth="1.1" strokeDasharray="2 1.4" />
+        </svg>
+      )
+    case 'shaft':
+      return (
+        <svg viewBox="0 0 36 36" className="sil" aria-hidden>
+          <rect x="4" y="16" width="6" height="4.5" fill="none" stroke={stroke} strokeWidth="1.2" />
+          <rect x="10" y="14" width="16" height="8.5" fill="none" stroke={stroke} strokeWidth="1.3" />
+          <rect x="26" y="16" width="6" height="4.5" fill="none" stroke={stroke} strokeWidth="1.2" />
+          <rect x="15" y="14" width="6" height="2.4" fill="none" stroke={stroke} strokeWidth="1" />
+        </svg>
+      )
+    case 'ball-bearing':
+      return (
+        <svg viewBox="0 0 36 36" className="sil" aria-hidden>
+          <circle cx="18" cy="18" r="11" fill="none" stroke={stroke} strokeWidth="1.3" />
+          <circle cx="18" cy="18" r="5.2" fill="none" stroke={stroke} strokeWidth="1.2" />
+          <circle cx="18" cy="8.6" r="1.5" fill="none" stroke={stroke} strokeWidth="1" />
+          <circle cx="25.2" cy="22.4" r="1.5" fill="none" stroke={stroke} strokeWidth="1" />
+          <circle cx="10.8" cy="22.4" r="1.5" fill="none" stroke={stroke} strokeWidth="1" />
+        </svg>
+      )
+    case 'parallel-key':
+      return (
+        <svg viewBox="0 0 36 36" className="sil" aria-hidden>
+          <circle cx="16" cy="20" r="8" fill="none" stroke={stroke} strokeWidth="1.3" />
+          <rect x="13.2" y="9.5" width="5.6" height="6" fill="none" stroke={stroke} strokeWidth="1.2" />
+          <rect x="22" y="8" width="10" height="4.2" rx="2" fill="none" stroke={stroke} strokeWidth="1.1" />
+        </svg>
+      )
+    case 'compression-spring':
+      return (
+        <svg viewBox="0 0 36 36" className="sil" aria-hidden>
+          <path d="M10 8h16M10 28h16" stroke={stroke} strokeWidth="1.3" />
+          <path d="M12 11c8 2 8 3 0 5s-8 3 0 5 8 3 0 5" fill="none" stroke={stroke} strokeWidth="1.3" />
+        </svg>
+      )
+    default:
+      return null
   }
 }

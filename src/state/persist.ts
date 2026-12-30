@@ -1,19 +1,10 @@
 import { defaultState, type WorkbenchState } from '../engine/params'
-import type { PartId } from '../engine/types'
+import { PARTS, type PartId } from '../engine/types'
 
 export const STORAGE_KEY = 'mech-design-workbench-v1'
 
 function isPartId(value: unknown): value is PartId {
-  return (
-    value === 'spur-gear' ||
-    value === 'helical-gear' ||
-    value === 'bevel-gear' ||
-    value === 'ball-screw' ||
-    value === 'trapezoidal-screw' ||
-    value === 'hex-bolt' ||
-    value === 'socket-cap' ||
-    value === 'countersunk'
-  )
+  return typeof value === 'string' && PARTS.some((part) => part.id === value)
 }
 
 export function loadState(): WorkbenchState {
@@ -39,6 +30,13 @@ export function loadState(): WorkbenchState {
         'socket-cap': { ...fallback.bolts['socket-cap'], ...parsed.bolts?.['socket-cap'] },
         countersunk: { ...fallback.bolts.countersunk, ...parsed.bolts?.countersunk },
       },
+      shaft: { ...fallback.shaft, ...parsed.shaft },
+      bearing: { ...fallback.bearing, ...parsed.bearing },
+      key: { ...fallback.key, ...parsed.key },
+      belt: { ...fallback.belt, ...parsed.belt },
+      chain: { ...fallback.chain, ...parsed.chain },
+      worm: { ...fallback.worm, ...parsed.worm },
+      spring: { ...fallback.spring, ...parsed.spring },
       ui: { ...fallback.ui, ...parsed.ui },
     }
     return merged

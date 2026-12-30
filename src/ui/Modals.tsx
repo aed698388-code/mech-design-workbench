@@ -1,5 +1,14 @@
 import { useState } from 'react'
 import {
+  BALL_BEARINGS,
+  KEY_LENGTHS,
+  ROLLER_CHAINS,
+  SHAFT_MATERIALS,
+  SPRING_MATERIALS,
+  VBELT_TYPES,
+  WORM_WHEEL_MATERIALS,
+} from '../engine/moreTables'
+import {
   BALL_SCREW_SPECS,
   BOLT_GRADES,
   GEAR_MATERIALS,
@@ -80,6 +89,13 @@ const TABS = [
   { id: 'trap', label: '梯形螺纹' },
   { id: 'grade', label: '螺栓性能等级' },
   { id: 'thread', label: '普通螺纹' },
+  { id: 'shaft', label: '轴材料' },
+  { id: 'bearing', label: '深沟球轴承' },
+  { id: 'key', label: '平键长度' },
+  { id: 'belt', label: 'V带带型' },
+  { id: 'chain', label: '滚子链' },
+  { id: 'worm', label: '蜗轮材料' },
+  { id: 'spring', label: '弹簧材料' },
 ] as const
 
 interface StdProps {
@@ -196,6 +212,118 @@ export function StandardsModal({ state, onClose, onChange }: StdProps) {
                     }}
                   >
                     <td>{g.grade}</td><td>{g.sigmaB}</td><td>{g.sigmaS}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          {tab === 'shaft' && (
+            <table className="lookup">
+              <thead><tr><th>材料</th><th><TermText text="[τ] / MPa" /></th><th><TermText text="[σ₋₁] / MPa" /></th></tr></thead>
+              <tbody>
+                {SHAFT_MATERIALS.map((m) => (
+                  <tr
+                    key={m.id}
+                    className="clickable"
+                    onClick={() => onChange({ ...state, partId: 'shaft', shaft: { ...state.shaft, mat: m.id } })}
+                  >
+                    <td>{m.name}</td><td>{m.tau}</td><td>{m.sigma}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          {tab === 'bearing' && (
+            <table className="lookup">
+              <thead><tr><th>型号</th><th>d</th><th>D</th><th>B</th><th>C / kN</th><th>C₀ / kN</th></tr></thead>
+              <tbody>
+                {BALL_BEARINGS.map((b) => (
+                  <tr
+                    key={b.model}
+                    className="clickable"
+                    onClick={() => onChange({ ...state, partId: 'ball-bearing', bearing: { ...state.bearing, model: b.model } })}
+                  >
+                    <td>{b.model}</td><td>{b.d}</td><td>{b.D}</td><td>{b.B}</td><td>{b.C}</td><td>{b.C0}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          {tab === 'key' && (
+            <table className="lookup">
+              <thead><tr><th>标准键长 L / mm</th></tr></thead>
+              <tbody>
+                {KEY_LENGTHS.map((L) => (
+                  <tr
+                    key={L}
+                    className="clickable"
+                    onClick={() => onChange({ ...state, partId: 'parallel-key', key: { ...state.key, L } })}
+                  >
+                    <td>{L}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          {tab === 'belt' && (
+            <table className="lookup">
+              <thead><tr><th>带型</th><th>最小基准直径</th><th>常用直径</th></tr></thead>
+              <tbody>
+                {VBELT_TYPES.map((t) => (
+                  <tr
+                    key={t.id}
+                    className="clickable"
+                    onClick={() => onChange({ ...state, partId: 'v-belt', belt: { ...state.belt, type: t.id, dd1: t.ddDefault } })}
+                  >
+                    <td>{t.name}</td><td>{t.ddMin}</td><td>{t.ddDefault}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          {tab === 'chain' && (
+            <table className="lookup">
+              <thead><tr><th>链号</th><th>节距 p / mm</th><th>极限拉伸载荷 Q / N</th></tr></thead>
+              <tbody>
+                {ROLLER_CHAINS.map((c) => (
+                  <tr
+                    key={c.id}
+                    className="clickable"
+                    onClick={() => onChange({ ...state, partId: 'roller-chain', chain: { ...state.chain, chain: c.id } })}
+                  >
+                    <td>{c.id}</td><td>{c.p}</td><td>{c.Q}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          {tab === 'worm' && (
+            <table className="lookup">
+              <thead><tr><th>蜗轮材料</th><th><TermText text="[σ_H] / MPa" /></th><th><TermText text="[σ_F] / MPa" /></th></tr></thead>
+              <tbody>
+                {WORM_WHEEL_MATERIALS.map((m) => (
+                  <tr
+                    key={m.id}
+                    className="clickable"
+                    onClick={() => onChange({ ...state, partId: 'worm-gear', worm: { ...state.worm, mat: m.id } })}
+                  >
+                    <td>{m.name}</td><td>{m.sigmaH}</td><td>{m.sigmaF}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          {tab === 'spring' && (
+            <table className="lookup">
+              <thead><tr><th>材料</th><th><TermText text="[τ] / MPa" /></th><th>G / MPa</th></tr></thead>
+              <tbody>
+                {SPRING_MATERIALS.map((m) => (
+                  <tr
+                    key={m.id}
+                    className="clickable"
+                    onClick={() => onChange({ ...state, partId: 'compression-spring', spring: { ...state.spring, mat: m.id } })}
+                  >
+                    <td>{m.name}</td><td>{m.tau}</td><td>{m.G}</td>
                   </tr>
                 ))}
               </tbody>

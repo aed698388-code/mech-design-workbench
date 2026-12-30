@@ -66,6 +66,76 @@ export interface BoltParams {
   KA: number
 }
 
+export interface ShaftParams {
+  P: number
+  n: number
+  d: number
+  L: number
+  M: number
+  mat: string
+  keyways: number
+  phiAllow: number
+  KA: number
+}
+
+export interface BearingParams {
+  model: string
+  Fr: number
+  Fa: number
+  n: number
+  requiredHours: number
+  S0: number
+  KA: number
+}
+
+export interface KeyParams {
+  d: number
+  L: number
+  P: number
+  n: number
+  hub: string
+  KA: number
+}
+
+export interface BeltParams {
+  type: string
+  P: number
+  n1: number
+  n2: number
+  dd1: number
+  a0: number
+  KA: number
+}
+
+export interface ChainParams {
+  chain: string
+  P: number
+  n1: number
+  n2: number
+  S: number
+  KA: number
+}
+
+export interface WormParams {
+  P: number
+  n1: number
+  z1: number
+  z2: number
+  m: number
+  q: number
+  mat: string
+  KA: number
+}
+
+export interface SpringParams {
+  F: number
+  d: number
+  D: number
+  n: number
+  H0: number
+  mat: string
+}
+
 export type AnyParams = GearParams | BallScrewParams | TrapezoidalParams | BoltParams
 
 export interface WorkbenchState {
@@ -74,6 +144,13 @@ export interface WorkbenchState {
   ball: BallScrewParams
   trapezoidal: TrapezoidalParams
   bolts: Record<'hex-bolt' | 'socket-cap' | 'countersunk', BoltParams>
+  shaft: ShaftParams
+  bearing: BearingParams
+  key: KeyParams
+  belt: BeltParams
+  chain: ChainParams
+  worm: WormParams
+  spring: SpringParams
   ui: {
     zoom: number
     showDims: boolean
@@ -171,6 +248,76 @@ export const DEFAULT_BOLT: BoltParams = {
   KA: 1.0,
 }
 
+export const DEFAULT_SHAFT: ShaftParams = {
+  P: 5.5,
+  n: 960,
+  d: 35,
+  L: 180,
+  M: 80,
+  mat: 'steel45',
+  keyways: 1,
+  phiAllow: 0.5,
+  KA: 1.25,
+}
+
+export const DEFAULT_BEARING: BearingParams = {
+  model: '6208',
+  Fr: 2800,
+  Fa: 600,
+  n: 960,
+  requiredHours: 10000,
+  S0: 1.2,
+  KA: 1.25,
+}
+
+export const DEFAULT_KEY: KeyParams = {
+  d: 35,
+  L: 50,
+  P: 5.5,
+  n: 960,
+  hub: 'steel-shock',
+  KA: 1.25,
+}
+
+export const DEFAULT_BELT: BeltParams = {
+  type: 'A',
+  P: 4,
+  n1: 1440,
+  n2: 480,
+  dd1: 100,
+  a0: 450,
+  KA: 1.2,
+}
+
+export const DEFAULT_CHAIN: ChainParams = {
+  chain: '12A',
+  P: 5.5,
+  n1: 720,
+  n2: 240,
+  S: 6,
+  KA: 1.25,
+}
+
+export const DEFAULT_WORM: WormParams = {
+  P: 2.2,
+  n1: 1440,
+  z1: 2,
+  z2: 40,
+  m: 6.3,
+  q: 10,
+  mat: 'zcusn10p1',
+  KA: 1.25,
+}
+
+export const DEFAULT_SPRING: SpringParams = {
+  F: 420,
+  d: 4,
+  D: 28,
+  n: 8,
+  H0: 70,
+  mat: '60si2mn',
+}
+
 export function defaultState(): WorkbenchState {
   return {
     partId: 'spur-gear',
@@ -186,6 +333,13 @@ export function defaultState(): WorkbenchState {
       'socket-cap': { ...DEFAULT_BOLT, L: 40 },
       countersunk: { ...DEFAULT_BOLT, d: 10, L: 35 },
     },
+    shaft: { ...DEFAULT_SHAFT },
+    bearing: { ...DEFAULT_BEARING },
+    key: { ...DEFAULT_KEY },
+    belt: { ...DEFAULT_BELT },
+    chain: { ...DEFAULT_CHAIN },
+    worm: { ...DEFAULT_WORM },
+    spring: { ...DEFAULT_SPRING },
     ui: {
       zoom: 1,
       showDims: true,

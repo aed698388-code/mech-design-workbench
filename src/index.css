@@ -139,12 +139,27 @@ button { cursor: pointer; }
   text-transform: none;
 }
 
-.cat-label {
+.cat-block { margin-bottom: 4px; }
+
+.cat-toggle {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 6px;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
   font-size: 12px;
   font-weight: 650;
-  color: var(--muted);
-  padding: 10px 8px 6px;
+  text-align: left;
+  padding: 8px 8px 6px;
+  border-radius: 6px;
 }
+
+.cat-toggle:hover { background: #fff; color: var(--ink); }
+.cat-count { font-weight: 500; color: var(--faint); }
+.cat-chevron { width: 12px; color: var(--faint); }
 
 .part-item {
   width: 100%;
