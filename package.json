@@ -2,13 +2,76 @@
   "name": "mech-design-workbench",
   "private": true,
   "version": "1.0.0",
+  "description": "机械设计计算选型工作台",
+  "author": "机械设计计算选型工作台",
+  "main": "electron/main.cjs",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "electron": "electron .",
+    "dist:win": "npm run build && electron-builder --win nsis --x64",
+    "dist:mac": "npm run build && electron-builder --mac dmg --arm64 --x64"
+  },
+  "build": {
+    "appId": "com.mechdesign.workbench",
+    "productName": "机械设计计算选型工作台",
+    "executableName": "MechDesignWorkbench",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "icon": "build/icon.png",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "MechDesignWorkbench-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "机械设计计算选型工作台",
+      "uninstallDisplayName": "机械设计计算选型工作台",
+      "installerLanguages": [
+        "zh_CN",
+        "en_US"
+      ],
+      "language": "2052"
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "MechDesignWorkbench-${version}-${arch}.${ext}",
+      "identity": null
+    },
+    "dmg": {
+      "title": "机械设计计算选型工作台"
+    }
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -20,6 +83,8 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
     "jsdom": "^31.3.0",
     "oxlint": "^1.98.0",
     "tailwindcss": "^4.3.5",

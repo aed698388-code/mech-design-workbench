@@ -13,6 +13,14 @@
 - 公式按教材阅读习惯排版：变量用斜体，下标和上标不再写成下划线，分式上下排列，根号横线盖住整个被开方式
 - 公式、参数名和说明里的专业名词与符号，可单击或右键查看简短解释，再展开详细解释与示例
 
+## 安装
+
+安装包在 [GitHub Releases](https://github.com/aed698388-code/mech-design-workbench/releases/latest)。
+
+Windows 下载 `MechDesignWorkbench-Setup-1.0.0-x64.exe`，双击后按提示安装。
+
+macOS 下载对应芯片的磁盘映像：Apple 芯片用 `MechDesignWorkbench-1.0.0-arm64.dmg`，Intel 芯片用 `MechDesignWorkbench-1.0.0-x64.dmg`。打开后把“机械设计计算选型工作台”拖到“应用程序”。当前安装包未做开发者签名，首次打开时如果系统拦截，可在“系统设置 → 隐私与安全性”里选择仍要打开。
+
 ## 开发
 
 ```bash
@@ -23,3 +31,12 @@ npm run build
 ```
 
 开发服务器默认地址：`http://127.0.0.1:43123`
+
+打包安装程序需要在对应系统上执行：
+
+```bash
+npm run dist:win
+npm run dist:mac
+```
+
+安装包输出到 `release/`。Windows 安装包也可以在已安装 Wine 和 NSIS 的 Linux 上生成；macOS 磁盘映像需要在 macOS 上生成。
