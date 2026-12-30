@@ -73,9 +73,10 @@ export default function App() {
   }
 
   const zoom = state.ui.zoom
+  const glossaryContext = isGearPart(state.partId) ? 'gear' : isBoltPart(state.partId) ? 'bolt' : 'screw'
 
   return (
-    <GlossaryProvider>
+    <GlossaryProvider context={glossaryContext}>
     <div className="app-shell">
       <header className="topbar">
         <button type="button" className="icon-btn" onClick={() => setLeftOpen(true)} aria-label="打开零件库">☰</button>

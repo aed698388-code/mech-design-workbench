@@ -1,8 +1,11 @@
+export type GlossaryContext = 'any' | 'gear' | 'screw' | 'bolt'
+
 export interface GlossaryTerm {
   id: string
   name: string
   symbol: string
   aliases: string[]
+  contextAliases?: Partial<Record<Exclude<GlossaryContext, 'any'>, string[]>>
   short: string
   detail: string
   example: string
@@ -53,7 +56,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'k',
     name: '载荷系数',
     symbol: 'K',
-    aliases: ['载荷系数'],
+    aliases: ['载荷系数', 'K'],
     short: '把工况、动载和载荷分布等影响合在一起的总修正系数。',
     detail:
       '齿轮强度计算不直接用名义圆周力，而用计算载荷 K F_t。本工作台取 K = K_A K_V K_α K_β。K 越大，算出的接触应力和弯曲应力越大，越不容易通过校核。',
@@ -63,7 +66,8 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'module',
     name: '模数',
     symbol: 'm',
-    aliases: ['标准模数', '模数'],
+    aliases: ['标准模数', '法向模数', '端面模数', '模数'],
+    contextAliases: { gear: ['mn', 'm_n', 'mt', 'm_t'] },
     short: '齿轮轮齿大小的基本参数，单位是毫米。模数越大，齿越大。',
     detail:
       '模数 m 决定齿的大小。分度圆直径 d = m z，所以齿数不变时，模数增大，齿轮也增大。模数必须从 GB/T 1357 标准系列中选取，优先用第一系列。强度不够时，增大模数是最直接的办法之一。',
@@ -74,6 +78,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     name: '齿数',
     symbol: 'z',
     aliases: ['小齿轮齿数', '大齿轮齿数', '齿数'],
+    contextAliases: { gear: ['z1', 'z2', 'z_1', 'z_2'] },
     short: '齿轮上轮齿的个数。齿数和模数一起决定齿轮直径。',
     detail:
       '齿数 z 必须是整数。小齿轮齿数太少容易根切，标准直齿轮通常不少于 17。大、小齿轮齿数之比就是齿数比，决定减速或增速程度。',
@@ -84,6 +89,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     name: '分度圆直径',
     symbol: 'd',
     aliases: ['分度圆直径', '分度圆'],
+    contextAliases: { gear: ['d1', 'd2', 'd_1', 'd_2', 'dm1', 'd_m1'] },
     short: '齿轮上用来计算齿距和中心距的参考圆直径。',
     detail:
       '分度圆是齿轮几何计算的基准。直齿轮 d = m z；斜齿轮 d = m_n z / cosβ。一对标准齿轮的中心距等于两分度圆半径之和。圆周力也按分度圆直径计算：F_t = 2T / d。',
@@ -93,7 +99,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'tip-diameter',
     name: '齿顶圆直径',
     symbol: 'd_a',
-    aliases: ['齿顶圆直径', '齿顶圆', 'd_a', 'dₐ'],
+    aliases: ['齿顶圆直径', '齿顶圆', 'd_a', 'da', 'da1', 'da2'],
     short: '通过齿顶的圆的直径，也就是齿轮外圆直径。',
     detail:
       '标准外齿轮齿顶高 h_a = h_a* m，通常 h_a* = 1，所以 d_a = d + 2m。齿顶圆决定齿轮毛坯外径，也用于计算重合度。',
@@ -103,7 +109,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'root-diameter',
     name: '齿根圆直径',
     symbol: 'd_f',
-    aliases: ['齿根圆直径', '齿根圆', 'd_f'],
+    aliases: ['齿根圆直径', '齿根圆', 'd_f', 'df', 'df1', 'df2', 'd_f1', 'd_f2'],
     short: '通过齿根的圆的直径。',
     detail:
       '齿根圆比分度圆小。标准齿轮齿根高 h_f = (h_a* + c*) m，通常为 1.25m，所以 d_f = d − 2.5m。齿根是弯曲疲劳最容易出问题的位置。',
@@ -123,7 +129,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'face-width',
     name: '齿宽',
     symbol: 'b',
-    aliases: ['齿宽系数', '齿宽'],
+    aliases: ['齿宽系数', '齿宽', 'φ_d', 'φ_R', 'phi_d', 'phi_R'],
     short: '轮齿沿轴线方向的宽度。齿越宽，承载能力通常越高。',
     detail:
       '齿宽 b 常由齿宽系数确定：圆柱齿轮 b = φ_d d₁，锥齿轮 b = φ_R R。齿宽增大可降低接触应力和弯曲应力，但过宽会加重偏载，所以要同时看 K_β。',
@@ -133,7 +139,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'helix',
     name: '螺旋角',
     symbol: 'β',
-    aliases: ['螺旋角'],
+    aliases: ['螺旋角', 'β'],
     short: '斜齿轮轮齿相对轴线倾斜的角度。',
     detail:
       '螺旋角 β 越大，传动越平稳，但轴向力也越大。常用范围约 8°～20°。斜齿轮分度圆直径、当量齿数和轴向力都与 β 有关。直齿轮可看成 β = 0。',
@@ -143,7 +149,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'pressure-angle',
     name: '压力角',
     symbol: 'α',
-    aliases: ['压力角'],
+    aliases: ['压力角', 'α', 'αn', 'α_n', 'αt', 'α_t'],
     short: '齿廓在分度圆处的压力方向与圆周方向的夹角，标准值通常为 20°。',
     detail:
       '压力角决定径向力大小。压力角越大，径向力越大，轮齿也更尖一些。我国标准渐开线齿轮分度圆压力角一般为 20°。',
@@ -153,7 +159,8 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'torque',
     name: '转矩',
     symbol: 'T',
-    aliases: ['小齿轮转矩', '转矩'],
+    aliases: ['小齿轮转矩', '驱动力矩', '转矩'],
+    contextAliases: { gear: ['T1', 'T_1'], screw: ['T1', 'T_1'] },
     short: '使零件转动的力矩。功率越大、转速越低，转矩越大。',
     detail:
       '教材常用公式 T = 9.55×10^6 P / n，其中 P 为 kW，n 为 r/min，得到的 T 单位是 N·mm。转矩用来求圆周力和驱动力矩。',
@@ -173,7 +180,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'fr',
     name: '径向力',
     symbol: 'F_r',
-    aliases: ['径向力', 'F_r'],
+    aliases: ['径向力', 'F_r', 'Fr', 'Fr1', 'F_r1'],
     short: '沿齿轮半径方向、指向轴心的力。',
     detail:
       '径向力使轴弯曲，并增加轴承载荷。直齿轮 F_r = F_t tanα。斜齿轮还要考虑螺旋角，F_r = F_t tanα_n / cosβ。',
@@ -183,7 +190,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'fa',
     name: '轴向力',
     symbol: 'F_a',
-    aliases: ['轴向力', 'F_a'],
+    aliases: ['轴向力', 'F_a', 'Fa', 'Fa1', 'F_a1'],
     short: '沿齿轮轴线方向的力。直齿轮没有轴向力，斜齿轮和锥齿轮有。',
     detail:
       '斜齿轮 F_a = F_t tanβ。轴向力需要由轴承承受，并影响轴的结构设计。螺旋角越大，轴向力越大。锥齿轮的径向力和轴向力与分锥角有关。',
@@ -193,7 +200,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'sigma-h',
     name: '接触应力',
     symbol: 'σ_H',
-    aliases: ['许用接触应力', '接触疲劳极限', '接触应力', 'σ_Hlim', '[σ_H]', 'σ_H'],
+    aliases: ['接触安全裕度', '许用接触应力', '接触疲劳极限', '接触应力', 'σ_Hlim', '[σ_H]', 'σ_H'],
     short: '齿面接触处的挤压应力。超过许用值时，齿面容易点蚀。',
     detail:
       '接触应力 σ_H 反映齿面抗点蚀能力。计算时综合考虑材料弹性、齿形、重合度和载荷。许用接触应力 [σ_H] = σ_Hlim / S_H。σ_H 必须小于或等于 [σ_H]。两轮材料不同时，接触疲劳极限取较小值。',
@@ -203,7 +210,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'sigma-f',
     name: '弯曲应力',
     symbol: 'σ_F',
-    aliases: ['许用弯曲应力', '弯曲疲劳极限', '弯曲应力', 'σ_Flim', '[σ_F]', 'σ_F'],
+    aliases: ['小轮弯曲裕度', '大轮弯曲裕度', '弯曲裕度', '许用弯曲应力', '弯曲疲劳极限', '弯曲应力', 'σ_Flim', '[σ_F]', 'σ_F', 'σ_F1', 'σ_F2', '[σ_F1]', '[σ_F2]'],
     short: '齿根受弯时的应力。超过许用值时，轮齿容易折断。',
     detail:
       '弯曲应力 σ_F 按齿根危险截面计算，并乘以齿形系数和应力修正系数。许用弯曲应力 [σ_F] = σ_Flim · Y_ST / S_F。小齿轮和大齿轮要分别校核，因为齿形和材料可能不同。',
@@ -213,7 +220,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'yfa',
     name: '齿形系数',
     symbol: 'Y_Fa',
-    aliases: ['齿形系数', 'Y_Fa'],
+    aliases: ['齿形系数', 'Y_Fa', 'Y_Fa1', 'Y_Fa2'],
     short: '反映齿形对齿根弯曲应力影响的系数。齿数越少，齿形系数通常越大。',
     detail:
       'Y_Fa 只与齿形有关，与模数无关。标准外齿轮按齿数或当量齿数查表。齿数少的齿轮齿根更弱，Y_Fa 更大，弯曲应力也更大。表中没有的齿数用线性插值。',
@@ -223,7 +230,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'ysa',
     name: '应力修正系数',
     symbol: 'Y_Sa',
-    aliases: ['应力修正系数', 'Y_Sa'],
+    aliases: ['应力修正系数', 'Y_Sa', 'Y_Sa1', 'Y_Sa2'],
     short: '考虑齿根圆角应力集中等影响的修正系数。',
     detail:
       '齿根过渡圆角会引起应力集中。Y_Sa 把这种影响和压应力等效应计入弯曲强度公式。它同样按齿数或当量齿数查表。',
@@ -263,7 +270,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'contact-ratio',
     name: '重合度',
     symbol: 'ε',
-    aliases: ['重合度系数', '重合度', 'Z_ε', 'Y_ε', 'Z_eps'],
+    aliases: ['重合度系数', '重合度', 'Z_ε', 'Y_ε', 'Z_eps', 'Y_eps', 'ε_α', 'ε_β', 'epsA'],
     short: '同时参与啮合的平均齿对数。重合度越大，传动通常越平稳。',
     detail:
       '端面重合度 ε_α 大于 1，表示前一对齿尚未退出时后一对齿已经进入啮合。接触强度用 Z_ε 修正，弯曲强度用 Y_ε 修正。斜齿轮还有轴向重合度。',
@@ -273,7 +280,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'zv',
     name: '当量齿数',
     symbol: 'z_v',
-    aliases: ['当量齿数', 'z_v'],
+    aliases: ['当量齿数', 'z_v', 'zv', 'zv1', 'zv2', 'z_v1', 'z_v2'],
     short: '把斜齿轮或锥齿轮折算成齿形相近的直齿圆柱齿轮时所用的齿数。',
     detail:
       '斜齿轮 z_v = z / cos³β，锥齿轮 z_v = z / cosδ。查 Y_Fa、Y_Sa 和判断根切时，要用当量齿数，而不是真实齿数。',
@@ -303,7 +310,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'safety',
     name: '安全系数',
     symbol: 'S',
-    aliases: ['接触安全系数', '弯曲安全系数', '安全系数', 'S_H', 'S_F'],
+    aliases: ['接触安全系数', '弯曲安全系数', '强度安全系数', '压杆安全系数', '安全系数', 'S_H', 'S_F', 'S_0'],
     short: '把材料极限应力缩小后作为许用应力的系数。安全系数越大，设计越保守。',
     detail:
       '许用应力 = 极限应力 / 安全系数。齿轮接触强度常用 S_H，弯曲强度常用 S_F。螺栓和丝杠也用安全系数把屈服强度变成许用应力。安全系数过小可能不安全，过大则零件偏大。',
@@ -323,7 +330,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'cone-angle',
     name: '分锥角',
     symbol: 'δ',
-    aliases: ['分锥角'],
+    aliases: ['分锥角', 'δ', 'δ1', 'δ2', 'δ_1', 'δ_2'],
     short: '锥齿轮分度圆锥母线与轴线之间的夹角。',
     detail:
       '正交直齿锥齿轮满足 δ₁ + δ₂ = 90°，且 tanδ₁ = z₁ / z₂。分锥角用于计算当量齿数、齿顶圆和轴向力、径向力。',
@@ -353,7 +360,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'helix-angle-screw',
     name: '螺旋升角',
     symbol: 'ψ',
-    aliases: ['螺旋升角'],
+    aliases: ['螺旋升角', 'ψ'],
     short: '螺纹展开后，螺旋线与垂直于轴线的平面之间的夹角。',
     detail:
       '螺旋升角 ψ = arctan(P_h / (π d₂))。升角越大，传动效率通常越高；升角小于当量摩擦角时，螺旋可以自锁。滚珠丝杠因为摩擦很小，一般不能自锁。',
@@ -363,7 +370,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'efficiency',
     name: '效率',
     symbol: 'η',
-    aliases: ['传动效率', '效率'],
+    aliases: ['传动效率', '效率', 'η'],
     short: '输出有用功与输入功之比。摩擦越大，效率越低。',
     detail:
       '螺旋传动效率 η = tanψ / tan(ψ + ρ′)。滚珠丝杠摩擦小，效率常在 0.90 以上；梯形丝杠摩擦大，效率明显更低。效率用于由轴向力求驱动力矩。',
@@ -373,7 +380,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'friction-angle',
     name: '当量摩擦角',
     symbol: 'ρ_v',
-    aliases: ['当量摩擦角', '当量摩擦'],
+    aliases: ['当量摩擦角', '当量摩擦', '滚动摩擦系数', 'ρ_v', 'ρ′', "ρ'", 'f′', "f'"],
     short: '把螺纹牙侧摩擦折算成类似平面摩擦后得到的摩擦角。',
     detail:
       '梯形螺纹牙型角为 30°，当量摩擦系数 f_v = f / cos15°，当量摩擦角 ρ_v = arctan f_v。自锁条件是螺旋升角 ψ ≤ ρ_v。',
@@ -413,7 +420,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'life',
     name: '疲劳寿命',
     symbol: 'L_10h',
-    aliases: ['疲劳寿命', '额定寿命', 'L_10h', 'L_10', 'L₁₀h', 'L₁₀'],
+    aliases: ['寿命裕度', '疲劳寿命', '额定寿命', '要求寿命', 'L_10h', 'L_10', 'L10h', 'L10'],
     short: '一批相同滚动元件中，90% 能够达到的工作寿命。',
     detail:
       'L_10 以百万转为单位，L_10h 换算成小时：L_10h = L_10 / (60 n)。要求寿命常见为数千到上万小时。寿命不够时，可降低载荷、提高额定动载荷或降低转速。',
@@ -423,7 +430,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'critical-speed',
     name: '临界转速',
     symbol: 'n_c',
-    aliases: ['临界转速', 'n_c'],
+    aliases: ['转速裕度', '临界转速', 'n_c', 'nc'],
     short: '丝杠接近横向共振时的转速。工作转速应明显低于它。',
     detail:
       '临界转速与支承方式、底径和支承距有关：n_c = f_n d₂ × 10^7 / L_b²。本工作台要求 n ≤ 0.8 n_c。支承距越长、直径越小，临界转速越低。',
@@ -433,7 +440,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'buckling',
     name: '压杆稳定',
     symbol: 'F_cr',
-    aliases: ['压杆稳定', '临界压缩载荷', 'F_cr'],
+    aliases: ['稳定裕度', '压杆稳定', '临界压缩载荷', 'F_cr', 'Fcr'],
     short: '细长丝杠受压时不发生突然弯曲失稳的校核。',
     detail:
       '受压丝杠可能在强度足够时先失稳。临界载荷按欧拉公式并计入支承系数：F_cr = f_k π² E I / L_b²。工作压力应小于 F_cr 除以稳定安全系数。',
@@ -453,7 +460,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'wear-pressure',
     name: '工作压强',
     symbol: 'p',
-    aliases: ['工作压强', '耐磨'],
+    aliases: ['耐磨裕度', '工作压强', '耐磨', '[p]'],
     short: '滑动螺旋螺纹接触面上的平均压力，用来判断磨损快慢。',
     detail:
       '梯形丝杠常按 p = F / (π d₂ H₁ z) ≤ [p] 做耐磨性计算。螺母越高、直径越大，压强越小。青铜螺母的许用压强高于铸铁螺母。',
@@ -463,7 +470,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'sigma-ca',
     name: '当量应力',
     symbol: 'σ_ca',
-    aliases: ['当量拉应力', '当量应力', 'σ_ca'],
+    aliases: ['强度裕度', '当量拉应力', '当量应力', 'σ_ca'],
     short: '把拉伸和扭转等几种应力合成后的相当应力，便于和许用应力比较。',
     detail:
       '螺栓拧紧时既受拉又受扭，教材用 σ_ca = 1.3 F / A_s 计入扭转影响。丝杠则常用第四强度理论 σ_ca = √(σ² + 3τ²)。当量应力必须不超过许用应力。',
@@ -473,7 +480,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'preload',
     name: '预紧力',
     symbol: 'F_0',
-    aliases: ['残余预紧力', '预紧力', 'F_0', 'F₀', 'F_1', 'F₁'],
+    aliases: ['残余预紧系数', '残余预紧力', '预紧力', 'F_0', 'F0', 'F_1', 'F1', 'κ'],
     short: '拧紧螺栓后、承受工作载荷之前，螺栓中已经存在的拉力。',
     detail:
       '预紧力把被连接件压紧。受轴向工作载荷后，螺栓总拉力增大，接合面压力减小，剩下的压紧力叫残余预紧力 F₁。F₁ 必须大于零，否则接合面会分开。受横向载荷时，预紧力靠摩擦力防止滑动。',
@@ -483,7 +490,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'total-bolt-load',
     name: '螺栓总拉力',
     symbol: 'F_2',
-    aliases: ['螺栓总拉力', '总拉力', 'F_2', 'F₂'],
+    aliases: ['螺栓总拉力', '总拉力', 'F_2', 'F2'],
     short: '螺栓在预紧后又承受工作载荷时的总拉力。',
     detail:
       '受轴向工作载荷时，F₂ = F₁ + F，并不等于预紧力加全部工作载荷那么简单，因为一部分工作载荷由被连接件变形分担。强度校核用 F₂ 计算当量应力。',
@@ -523,7 +530,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'stiffness',
     name: '相对刚度',
     symbol: 'C',
-    aliases: ['相对刚度'],
+    aliases: ['相对刚度', '相对刚度垫片', 'C_b', 'C_m'],
     short: '螺栓刚度在螺栓与被连接件总刚度中所占的比例。',
     detail:
       '工作载荷只有一部分加到螺栓上，比例为 C_b / (C_b + C_m)。金属垫片或无垫片时，这个比例常取 0.2～0.3。垫片越软，螺栓分担的工作载荷越大。',
@@ -553,7 +560,7 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'friction-coeff',
     name: '摩擦系数',
     symbol: 'μ',
-    aliases: ['摩擦系数'],
+    aliases: ['摩擦系数', 'μ'],
     short: '两个接触表面之间摩擦力与正压力的比值。',
     detail:
       '螺栓防滑计算用接合面摩擦系数 μ。钢对钢干燥表面常取 0.15 左右。表面有油、锈或涂层时，μ 会变化，必须按实际工况选取。',
@@ -563,7 +570,8 @@ export const GLOSSARY: GlossaryTerm[] = [
     id: 'pitch-diameter-screw',
     name: '中径',
     symbol: 'd_2',
-    aliases: ['公称直径', '中径', '小径', '底径', 'd_0', 'd₀', 'd_2', 'd₂', 'd_3', 'd₃'],
+    aliases: ['公称直径', '中径', '小径', '底径'],
+    contextAliases: { screw: ['d0', 'd_0', 'd2', 'd_2', 'd3', 'd_3'] },
     short: '螺纹或丝杠计算中最常用的直径。中径用于升角和力矩，小径或底径用于强度和稳定。',
     detail:
       '普通螺纹和梯形螺纹都有大径、中径和小径。螺旋升角按中径计算；螺杆强度和压杆稳定常按小径或底径计算。滚珠丝杠则常用公称直径 d₀ 和底径 d₂。',
@@ -579,16 +587,136 @@ export const GLOSSARY: GlossaryTerm[] = [
       '强度校核的基本形式是：工作应力 ≤ 许用应力。许用应力已经包含了安全储备。不同失效形式对应不同许用应力，例如许用接触应力、许用弯曲应力和螺栓许用拉应力。',
     example: '工作应力 90 MPa、许用应力 427 MPa 时，强度合格且裕度较大。',
   },
+  {
+    id: 'power',
+    name: '功率',
+    symbol: 'P',
+    aliases: ['驱动功率', '功率'],
+    short: '单位时间传递的功。齿轮和丝杠计算里，功率通常以千瓦计。',
+    detail:
+      '功率 P 和转速 n 一起决定转矩：T = 9.55×10^6 P / n。功率不变时，转速越低，转矩越大，零件受力也越大。丝杠的驱动功率则由驱动力矩和转速反算。',
+    example: 'P = 5.5 kW、n = 960 r/min 时，小齿轮转矩约为 54.7 N·m。',
+  },
+  {
+    id: 'speed',
+    name: '转速',
+    symbol: 'n',
+    aliases: ['工作转速', '转速'],
+    contextAliases: { gear: ['n1', 'n_1'], screw: ['n1', 'n_1'] },
+    short: '零件每分钟转过的圈数，单位是 r/min。',
+    detail:
+      '转速越高，同样功率下转矩越小，但齿轮动载、丝杠临界转速和寿命小时数都会变化。滚珠丝杠的工作转速应低于临界转速的 0.8 倍。',
+    example: '电动机转速 960 r/min，表示每分钟转 960 圈。',
+  },
+  {
+    id: 'helix-factor',
+    name: '螺旋角系数',
+    symbol: 'Z_β',
+    aliases: ['螺旋角系数', 'Z_β', 'Y_β', 'Z_beta', 'Y_beta'],
+    short: '斜齿轮因螺旋角带来的接触强度或弯曲强度修正系数。直齿轮取 1。',
+    detail:
+      '斜齿轮接触线倾斜，接触强度用 Z_β 修正，弯曲强度用 Y_β 修正。螺旋角增大时，这两个系数通常小于 1，表示同样尺寸下斜齿轮更有利。直齿轮和直齿锥齿轮取 1。',
+    example: 'β = 12° 的斜齿轮，Z_β 约为 0.99，σ_H 会比同样参数的直齿轮略低。',
+  },
+  {
+    id: 'calc-load',
+    name: '计算载荷',
+    symbol: 'F_c',
+    aliases: ['计算轴向载荷', '轴向工作载荷', '横向工作载荷', '计算载荷', 'F_c', 'F_R,c', 'F_R'],
+    short: '名义载荷乘以工况系数后，真正拿去校核的载荷。',
+    detail:
+      '工作机给出的力是名义载荷。考虑启动和冲击后，计算载荷 F_c = K_A F。丝杠寿命、螺栓强度和横向防滑都应按计算载荷，而不是只按名义力。',
+    example: '名义轴向力 2000 N、K_A = 1.25 时，计算载荷为 2500 N。',
+  },
+  {
+    id: 'screw-pitch',
+    name: '螺距',
+    symbol: 'P',
+    aliases: ['基本牙高', '螺距', 'H1', 'H_1'],
+    short: '相邻两牙对应点之间的轴向距离。梯形螺纹的牙高也由螺距决定。',
+    detail:
+      '单线螺纹的导程等于螺距。梯形螺纹中径 d₂ = d − 0.5P，基本牙高 H₁ = 0.5P。螺距越大，同样直径下螺旋升角越大。',
+    example: 'Tr32×6 的螺距 P = 6 mm，中径 d₂ = 29 mm。',
+  },
+  {
+    id: 'joint-faces',
+    name: '接合面数',
+    symbol: 'm',
+    aliases: ['接合面数'],
+    short: '被连接件之间靠摩擦传力的接触面数目。',
+    detail:
+      '受横向载荷的普通螺栓靠接合面摩擦力防滑。接合面数 m 越多，同样预紧力能提供的摩擦力越大。两块板搭接时通常 m = 1。',
+    example: '两块钢板用螺栓搭接，接合面数 m = 1。若做成双剪夹板连接，m = 2。',
+  },
+  {
+    id: 'bolt-count',
+    name: '螺栓数目',
+    symbol: 'z',
+    aliases: ['螺栓数目'],
+    short: '同一连接中共同承受载荷的螺栓个数。',
+    detail:
+      '螺栓数目增加后，每个螺栓分担的工作载荷减小。横向载荷计算里，总摩擦力与螺栓数目 z 成正比。布置时应使各螺栓受力尽量均匀。',
+    example: '4 个螺栓共同承受 1800 N 横向力时，平均每个螺栓分担 450 N。',
+  },
+  {
+    id: 'addendum-coeff',
+    name: '齿顶高系数',
+    symbol: 'h_a*',
+    aliases: ['顶隙系数', '齿顶高系数', 'ha*', 'h_a*', 'c*', 'c_star'],
+    short: '决定齿顶高和齿根高的标准系数。正常齿制通常 h_a* = 1，c* = 0.25。',
+    detail:
+      '齿顶高 h_a = h_a* m，齿根高 h_f = (h_a* + c*) m。这两个系数决定齿顶圆、齿根圆和最少齿数。短齿制的齿顶高系数小于 1。',
+    example: 'm = 3 mm、h_a* = 1、c* = 0.25 时，齿顶高 3 mm，齿根高 3.75 mm。',
+  },
 ]
 
-const aliasIndex: { alias: string; term: GlossaryTerm }[] = GLOSSARY.flatMap((term) =>
-  term.aliases.map((alias) => ({ alias, term })),
-).sort((a, b) => b.alias.length - a.alias.length)
+const SUBSCRIPT: Record<string, string> = {
+  '₀': '0',
+  '₁': '1',
+  '₂': '2',
+  '₃': '3',
+  '₄': '4',
+  '₅': '5',
+  '₆': '6',
+  '₇': '7',
+  '₈': '8',
+  '₉': '9',
+  ₐ: 'a',
+  ₑ: 'e',
+  ₕ: 'h',
+  ᵢ: 'i',
+  ⱼ: 'j',
+  ₖ: 'k',
+  ₗ: 'l',
+  ₘ: 'm',
+  ₙ: 'n',
+  ₒ: 'o',
+  ₚ: 'p',
+  ᵣ: 'r',
+  ₛ: 's',
+  ₜ: 't',
+  ᵤ: 'u',
+  ᵥ: 'v',
+  ₓ: 'x',
+}
+
+function normalizeAlias(alias: string): string {
+  return [...alias].map((ch) => SUBSCRIPT[ch] ?? ch).join('')
+}
+
+const aliasCache = new Map<GlossaryContext, { alias: string; term: GlossaryTerm }[]>()
 
 export function glossaryTerm(id: string): GlossaryTerm | undefined {
   return GLOSSARY.find((term) => term.id === id)
 }
 
-export function glossaryAliases(): { alias: string; term: GlossaryTerm }[] {
-  return aliasIndex
+export function glossaryAliases(context: GlossaryContext = 'any'): { alias: string; term: GlossaryTerm }[] {
+  const cached = aliasCache.get(context)
+  if (cached) return cached
+  const aliases = GLOSSARY.flatMap((term) => {
+    const extra = context === 'any' ? [] : (term.contextAliases?.[context] ?? [])
+    return [...term.aliases, ...extra].map((alias) => ({ alias: normalizeAlias(alias), term }))
+  }).sort((a, b) => b.alias.length - a.alias.length || a.alias.localeCompare(b.alias))
+  aliasCache.set(context, aliases)
+  return aliases
 }

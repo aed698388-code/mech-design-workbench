@@ -398,7 +398,7 @@ button { cursor: pointer; }
   align-items: center;
   margin-bottom: 7px;
 }
-.field label { font-size: 12px; color: var(--muted); }
+.field label, .field .field-label { font-size: 12px; color: var(--muted); }
 .field .ctrl { display: flex; gap: 4px; align-items: center; min-width: 0; }
 .ka-row { display: flex; gap: 4px; min-width: 0; }
 .ka-row input { min-width: 0; flex: 1; }
