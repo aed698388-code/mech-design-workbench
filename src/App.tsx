@@ -9,6 +9,7 @@ import { loadState, saveState } from './state/persist'
 import { Dock } from './ui/Dock'
 import { Inspector } from './ui/Inspector'
 import { KAModal, StandardsModal } from './ui/Modals'
+import { MathText } from './ui/MathText'
 import { GlossaryProvider, TermText } from './ui/TermText'
 
 function applyKA(state: WorkbenchState, ka: number, prime: number, driven: number): WorkbenchState {
@@ -92,7 +93,7 @@ export default function App() {
           <span className="gb-tag">{meta.gb}</span>
         </div>
         <div className="top-actions">
-          <button type="button" className="btn" onClick={() => setKaOpen(true)}><span className="long">工况系数表</span><span className="short">K_A</span></button>
+          <button type="button" className="btn" onClick={() => setKaOpen(true)}><span className="long">工况系数表</span><span className="short"><MathText text="K_A" interactive={false} /></span></button>
           <button type="button" className="btn" onClick={() => setStdOpen(true)}><span className="long">国标参数与材料表</span><span className="short">国标</span></button>
           <button type="button" className="btn" onClick={() => setState((prev) => resetCurrent(prev))}><span className="long">重置参数</span><span className="short">重置</span></button>
           <button type="button" className="btn primary" onClick={() => window.print()}><span className="long">打印/导出计算书</span><span className="short">打印</span></button>
@@ -134,7 +135,7 @@ export default function App() {
                 </span>
               ))}
             </div>
-            <div className="recommend" title={result.recommendation}>{result.recommendation}</div>
+            <div className="recommend" title={result.recommendation}><TermText text={result.recommendation} /></div>
           </div>
 
           <div className="viewport-wrap">
@@ -189,10 +190,10 @@ export default function App() {
       <div className="print-only">
         <h1>机械设计计算选型工作台 · 计算书</h1>
         <p>{meta.name}　{meta.gb}　{result.statusText}</p>
-        <p>{result.recommendation}</p>
+        <p><TermText text={result.recommendation} /></p>
         {result.steps.map((step) => (
           <p key={step.id}>
-            <strong>{step.title}</strong>　{step.formula}　{step.substitution}　→ {step.result} {step.unit}
+            <strong>{step.title}</strong>　<TermText text={step.formula} mode="display" />　<TermText text={step.substitution} mode="display" />　→ <TermText text={`${step.result} ${step.unit}`} />
           </p>
         ))}
       </div>

@@ -194,7 +194,7 @@ export function calculateGear(partId: Extract<PartId, 'spur-gear' | 'helical-gea
   }
 
   const steps: CalcStep[] = [
-    step('T1', '小齿轮转矩', 'T₁ = 9.55×10⁶ P / n₁', `T₁ = 9.55×10⁶ × ${fmt(p.P, 2)} / ${fmt(p.n1, 0)}`, fmt(T1, 1), 'N·mm'),
+    step('T1', '小齿轮转矩', 'T₁ = 9.55×10⁶ × P / n₁', `T₁ = 9.55×10⁶ × ${fmt(p.P, 2)} / ${fmt(p.n1, 0)}`, fmt(T1, 1), 'N·mm'),
     step(
       'geom',
       isBevel ? '锥齿轮大端分度圆' : '分度圆直径',
@@ -254,7 +254,7 @@ export function calculateGear(partId: Extract<PartId, 'spur-gear' | 'helical-gea
       'ZEZH',
       '弹性系数与节点区域系数',
       'Z_E = √{1 / [π((1−ν₁²)/E₁+(1−ν₂²)/E₂)]}，Z_H 按齿形角与螺旋角计算',
-      `${mat1.name}/${mat2.name}，α=${p.alphaN}°，β=${fmt(beta, 1)}°`,
+      `${mat1.name} 与 ${mat2.name}，α=${p.alphaN}°，β=${fmt(beta, 1)}°`,
       `Z_E=${fmt(ZE, 2)}，Z_H=${fmt(ZH, 3)}，Z_ε=${fmt(Zeps, 3)}`,
       '√MPa',
     ),
@@ -336,7 +336,7 @@ export function calculateGear(partId: Extract<PartId, 'spur-gear' | 'helical-gea
   const notes: FormulaNote[] = [
     {
       title: '转矩与几何尺寸',
-      body: '转矩按 T = 9.55×10⁶ P/n 计算（P 为 kW，n 为 r/min，T 为 N·mm）。直齿轮 d = mz；斜齿轮 d = mₙz/cosβ；正交直齿锥齿轮分锥角 δ₁ = arctan(z₁/z₂)，δ₂ = 90°−δ₁。',
+      body: '转矩按 T = 9.55×10⁶ × P/n 计算（P 为 kW，n 为 r/min，T 为 N·mm）。直齿轮 d = mz；斜齿轮 d = mₙz/cosβ；正交直齿锥齿轮分锥角 δ₁ = arctan(z₁/z₂)，δ₂ = 90°−δ₁。',
       source: '濮良贵《机械设计》第十版 第10章；GB/T 1357、GB/T 12368',
     },
     {
@@ -351,7 +351,11 @@ export function calculateGear(partId: Extract<PartId, 'spur-gear' | 'helical-gea
     },
     {
       title: '根切条件',
-      body: '标准直齿圆柱齿轮不根切最少齿数 z_min = 2hₐ*/sin²α。α=20°、hₐ*=1 时 z_min = 17。斜齿轮 z_vmin = z_min cos³β；锥齿轮按当量圆柱齿轮 z_min cosδ 校核。',
+      body: isBevel
+        ? '正交直齿锥齿轮按当量圆柱齿轮校核根切：z_min = 2 hₐ* cosδ₁ / sin²α。当量齿数 z_v = z / cosδ。'
+        : isHelical
+          ? '斜齿轮按当量齿数校核根切：z_vmin = z_min cos³β，其中 z_min = 2 hₐ* / sin²α。α=20°、hₐ*=1 时，对应直齿轮 z_min = 17。'
+          : '标准直齿圆柱齿轮不根切最少齿数 z_min = 2 hₐ* / sin²α。α=20°、hₐ*=1 时 z_min = 17。',
       source: '濮良贵《机械设计》第十版 第10章 根切与最少齿数',
     },
   ]

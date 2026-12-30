@@ -14,6 +14,61 @@ const thin = '#94A3B8'
 const fill = '#F8FAFC'
 const accent = '#0F766E'
 
+const DRAWING_SUB: Record<string, string> = {
+  '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9',
+  ₐ: 'a', ₑ: 'e', ₕ: 'h', ᵢ: 'i', ⱼ: 'j', ₖ: 'k', ₗ: 'l', ₘ: 'm', ₙ: 'n', ₒ: 'o', ₚ: 'p', ᵣ: 'r', ₛ: 's', ₜ: 't', ᵤ: 'u', ᵥ: 'v', ₓ: 'x',
+}
+const DRAWING_SUP: Record<string, string> = {
+  '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9',
+}
+
+function drawingLabel(text: string) {
+  const nodes: Array<string | { base: string; sub?: string; sup?: string }> = []
+  let i = 0
+  let plain = ''
+  const flush = () => {
+    if (!plain) return
+    nodes.push(plain)
+    plain = ''
+  }
+  while (i < text.length) {
+    const ch = text[i]
+    const next = text[i + 1]
+    const scripted = /[A-Za-zα-ωΑ-Ω]/.test(ch) && (next === '_' || Boolean(DRAWING_SUB[next ?? '']) || Boolean(DRAWING_SUP[next ?? '']) || next === '*')
+    if (!scripted) {
+      plain += ch
+      i += 1
+      continue
+    }
+    flush()
+    i += 1
+    let sub = ''
+    let sup = ''
+    if (text[i] === '_') {
+      i += 1
+      while (i < text.length && /[A-Za-z0-9α-ω]/.test(text[i])) sub += text[i++]
+    }
+    while (i < text.length && DRAWING_SUB[text[i]]) sub += DRAWING_SUB[text[i++]]
+    while (i < text.length && DRAWING_SUP[text[i]]) sup += DRAWING_SUP[text[i++]]
+    if (text[i] === '*') {
+      sup += '*'
+      i += 1
+    }
+    nodes.push({ base: ch, sub: sub || undefined, sup: sup || undefined })
+  }
+  flush()
+  return nodes.map((node, index) => {
+    if (typeof node === 'string') return node
+    return (
+      <tspan key={index}>
+        <tspan fontStyle="italic">{node.base}</tspan>
+        {node.sub && <tspan baselineShift="sub" fontSize="9" dx="-0.6">{node.sub}</tspan>}
+        {node.sup && <tspan baselineShift="super" fontSize="9" dx={node.sub ? "-0.4" : "-0.6"}>{node.sup}</tspan>}
+      </tspan>
+    )
+  })
+}
+
 function Label({
   x,
   y,
@@ -38,7 +93,7 @@ function Label({
       strokeWidth="4"
       paintOrder="stroke"
     >
-      {children}
+      {drawingLabel(children)}
     </text>
   )
 }
@@ -140,7 +195,7 @@ function GearPair({ result, showDims, showCenterlines }: Props) {
             strokeWidth="1.6"
             markerEnd="url(#arrowAmber)"
           />
-          <Label x={cx2 + rTip2 + 40} y={cy - 36} fill="#B45309">{`Fa = ${Fa.toFixed(0)} N`}</Label>
+          <Label x={cx2 + rTip2 + 40} y={cy - 36} fill="#B45309">{`F_a = ${Fa.toFixed(0)} N`}</Label>
         </g>
       )}
 
@@ -161,7 +216,7 @@ function GearPair({ result, showDims, showCenterlines }: Props) {
         y2={72}
         label={`d₁ = ${d1.toFixed(2)}`}
         lx={cx1}
-        ly={64}
+        ly={54}
         show={showDims}
       />
       <Dim
@@ -171,18 +226,18 @@ function GearPair({ result, showDims, showCenterlines }: Props) {
         y2={72}
         label={`d₂ = ${d2.toFixed(2)}`}
         lx={cx2}
-        ly={64}
+        ly={54}
         show={showDims}
       />
 
       {showDims && (
         <g>
-          <Label x={28} y={118} anchor="start" fill={mute}>{`dₐ₁ = ${da1.toFixed(2)}`}</Label>
+          <Label x={28} y={112} anchor="start" fill={mute}>{`dₐ₁ = ${da1.toFixed(2)}`}</Label>
           <Label x={28} y={138} anchor="start" fill={mute}>{`d_f₁ = ${df1.toFixed(2)}`}</Label>
-          <Label x={28} y={158} anchor="start" fill={mute}>{`z₁ = ${z1}`}</Label>
-          <Label x={872} y={118} anchor="end" fill={mute}>{`dₐ₂ = ${da2.toFixed(2)}`}</Label>
+          <Label x={28} y={164} anchor="start" fill={mute}>{`z₁ = ${z1}`}</Label>
+          <Label x={872} y={112} anchor="end" fill={mute}>{`dₐ₂ = ${da2.toFixed(2)}`}</Label>
           <Label x={872} y={138} anchor="end" fill={mute}>{`d_f₂ = ${df2.toFixed(2)}`}</Label>
-          <Label x={872} y={158} anchor="end" fill={mute}>{`z₂ = ${z2}`}</Label>
+          <Label x={872} y={164} anchor="end" fill={mute}>{`z₂ = ${z2}`}</Label>
           <Label x={450} y={bottom + 72} fill={mute}>{`m = ${m.toFixed(2)} mm    齿宽 b = ${n(result, 'b').toFixed(2)} mm`}</Label>
         </g>
       )}

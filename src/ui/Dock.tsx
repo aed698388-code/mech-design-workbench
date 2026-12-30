@@ -22,19 +22,19 @@ export function Dock({ state, result, onChange }: Props) {
         <button type="button" className={`tab ${tab === 'notes' ? 'active' : ''}`} onClick={() => onChange({ ...state, ui: { ...state.ui, dockTab: 'notes' } })}>
           公式依据与说明
         </button>
-        <span className="dock-hint">虚线名词可单击或右键查看解释</span>
+        <span className="dock-hint">公式符号和虚线名词可单击或右键查看解释</span>
       </div>
       <div className="dock-body">
         {tab === 'steps' &&
           result.steps.map((step) => (
             <article key={step.id} className="step">
               <h3><TermText text={step.title} /></h3>
-              <div className="formula"><TermText text={step.formula} /></div>
-              <div className="subst"><TermText text={step.substitution} /></div>
+              <div className="formula"><TermText text={step.formula} mode="display" /></div>
+              <div className="subst"><TermText text={step.substitution} mode="display" /></div>
               <div className={`result-line ${step.status === 'pass' ? 'pass' : step.status === 'fail' ? 'fail' : ''}`}>
                 <TermText text={`${step.result} ${step.unit}`} />
               </div>
-              {step.note && <div className="note"><TermText text={step.note} /></div>}
+              {step.note && <div className="note"><TermText text={step.note} mode="display" /></div>}
             </article>
           ))}
         {tab === 'specs' && (
@@ -57,7 +57,7 @@ export function Dock({ state, result, onChange }: Props) {
           result.notes.map((note) => (
             <article key={note.title} className="note-card">
               <h3><TermText text={note.title} /></h3>
-              <p><TermText text={note.body} /></p>
+              <p><TermText text={note.body} mode="display" /></p>
               <div className="src">{note.source}</div>
             </article>
           ))}

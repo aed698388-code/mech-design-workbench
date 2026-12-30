@@ -288,6 +288,10 @@ button { cursor: pointer; }
   font-size: 12.5px;
 }
 .tab.active { background: var(--bg-muted); color: var(--ink); font-weight: 650; }
+.tab .math { font-family: inherit; font-size: inherit; letter-spacing: 0; }
+.tab .math .mi { font-style: normal; font-family: inherit; }
+.tab .math sub, .tab .math sup { font-family: inherit; font-style: normal; }
+.lookup th .math { font-size: inherit; }
 
 .dock-body {
   overflow: auto;
@@ -302,7 +306,122 @@ button { cursor: pointer; }
   background: #fff;
 }
 .step h3 { margin: 0 0 4px; font-size: 13px; }
-.formula { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 12px; color: var(--ink); }
+.formula { color: var(--ink); padding: 2px 0 1px; }
+.subst { padding-top: 2px; }
+.math {
+  font-family: "Liberation Serif", "Noto Serif", "Times New Roman", serif;
+  font-style: normal;
+  letter-spacing: 0.01em;
+}
+.math-display { font-size: 17px; line-height: 1.45; }
+.math-inline { font-size: 1em; }
+.math-run { white-space: nowrap; }
+.mprose + .math-run,
+.math-run + .mprose { margin-left: 0.22em; }
+.mi { font-style: italic; padding: 0 0.05em; }
+.mup, .mnum, .mfn, .mop, .mtext, .mfence, .mprose { font-style: normal; }
+.mfn { padding-right: 0.12em; }
+.mop { padding: 0 0.2em; }
+.mop-punct { padding: 0 0.08em 0 0.02em; }
+.mtext { padding: 0 0.04em; }
+.mgroup { white-space: nowrap; }
+.mgroup-tall {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+.mgroup-tall .mfence {
+  font-size: 1.7em;
+  line-height: 0.8;
+  padding: 0 0.02em;
+}
+.mgroup-script {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+.mgroup-script .mfence {
+  font-size: 1.32em;
+  line-height: 0.86;
+  padding: 0 0.01em;
+}
+.math sub, .math sup {
+  font-size: 0.7em;
+  font-style: italic;
+  line-height: 0;
+}
+.math .mup sub, .math .mup sup, .math .mnum sup { font-style: normal; }
+.math sub {
+  vertical-align: baseline;
+  position: relative;
+  top: 0.22em;
+}
+.math sup {
+  vertical-align: baseline;
+  position: relative;
+  top: -0.42em;
+}
+.mscript {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: baseline;
+}
+.mscript-scripts {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.08em;
+  margin-left: 0.04em;
+  line-height: 1;
+}
+.mscript-scripts sub, .mscript-scripts sup {
+  vertical-align: baseline;
+}
+.mfrac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 0.18em;
+  line-height: 1.15;
+}
+.mfrac-num,
+.mfrac-den {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+}
+.mfrac-num { padding: 0.04em 0.28em 0.22em; }
+.mfrac-num:has(sub),
+.mfrac-num:has(.mscript) { padding-bottom: 0.48em; }
+.mfrac-den {
+  border-top: 1px solid currentColor;
+  padding: 0.16em 0.28em 0.06em;
+}
+.mfrac-den:has(sup),
+.mfrac-den:has(.mscript) { padding-top: 0.5em; }
+.mfrac-inline { white-space: nowrap; }
+.rad {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0.08em 0.12em 0.16em;
+}
+.rad-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.rad-body {
+  display: inline-block;
+  padding: 0.28em 0.16em 0.08em 0.04em;
+}
+.rad:has(sup) .rad-body,
+.rad:has(.mfrac) .rad-body {
+  padding-top: 0.58em;
+}
 .term {
   display: inline;
   margin: 0;
@@ -313,6 +432,13 @@ button { cursor: pointer; }
   font: inherit;
   cursor: help;
   border-bottom: 1px dashed #64748b;
+}
+.math-term {
+  border-bottom: 0;
+  border-radius: 2px;
+}
+.math-term:hover, .math-term:focus-visible {
+  background: #eff6ff;
 }
 .term:hover, .term:focus-visible {
   color: var(--accent);
@@ -343,7 +469,8 @@ button { cursor: pointer; }
 .term-pop p { margin: 0 0 10px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
 .term-pop-detail h3 { margin: 8px 0 4px; font-size: 12.5px; }
 .term-pop .btn.primary { width: 100%; }
-.subst, .note { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.subst, .note { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+.subst .math-display, .note .math-display { font-size: 15px; }
 .result-line { margin-top: 4px; font-size: 12.5px; font-weight: 650; }
 .result-line.pass { color: var(--ok); }
 .result-line.fail { color: var(--bad); }
@@ -369,7 +496,9 @@ button { cursor: pointer; }
   margin-bottom: 8px;
 }
 .note-card h3 { margin: 0 0 6px; font-size: 13px; }
-.note-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+.note-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 2; }
+.note-card .math-inline,
+.note-card .math-display { font-size: 14px; }
 .note-card .src { margin-top: 6px; font-size: 12px; color: var(--faint); }
 
 .inspector {
@@ -525,5 +654,6 @@ button { cursor: pointer; }
   .topbar, .sidebar, .inspector, .viewport-wrap, .status-bar, .dock-tabs, .icon-btn, .modal-backdrop { display: none !important; }
   .app-shell, .workspace, .center, .dock, .dock-body { display: block; height: auto; overflow: visible; }
   .print-only { display: block; padding: 16px; }
+  .print-only p { margin: 0.7em 0; line-height: 2.3; }
   .dock { border: 0; }
 }

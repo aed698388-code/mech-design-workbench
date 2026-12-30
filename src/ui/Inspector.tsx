@@ -50,7 +50,7 @@ export function Inspector({ state, onChange, onOpenKA, className }: Props) {
                 onChange={(e) => set({ KA: Number(e.target.value) })}
               />
               <button type="button" className="btn" onClick={onOpenKA}>
-                查 K_A 表
+                查工况系数表
               </button>
             </div>
           </div>
@@ -115,7 +115,7 @@ export function Inspector({ state, onChange, onOpenKA, className }: Props) {
             <div className="field-label"><TermText text="工况系数 K_A" /></div>
             <div className="ka-row">
               <input type="number" aria-label="工况系数 K_A" step={0.05} min={1} max={2.25} value={p.KA} onChange={(e) => set({ KA: Number(e.target.value) })} />
-              <button type="button" className="btn" onClick={onOpenKA}>查 K_A 表</button>
+              <button type="button" className="btn" onClick={onOpenKA}>查工况系数表</button>
             </div>
           </div>
           <NumberField label="要求寿命 (h)" value={p.requiredHours} step={500} min={100} onChange={(requiredHours) => set({ requiredHours })} />
@@ -125,7 +125,7 @@ export function Inspector({ state, onChange, onOpenKA, className }: Props) {
           <SelectField
             label="丝杠型号"
             value={p.model}
-            options={BALL_SCREW_SPECS.map((s) => ({ value: s.model, label: `${s.model}  d₀=${s.d0}  P_h=${s.Ph}` }))}
+            options={BALL_SCREW_SPECS.map((s) => ({ value: s.model, label: `${s.model}  d₀=${s.d0}  导程 ${s.Ph}` }))}
             onChange={(model) => set({ model })}
           />
           <NumberField label="支承距 L_b (mm)" value={p.Lb} step={10} min={50} onChange={(Lb) => set({ Lb })} />
@@ -159,7 +159,7 @@ export function Inspector({ state, onChange, onOpenKA, className }: Props) {
             <div className="field-label"><TermText text="工况系数 K_A" /></div>
             <div className="ka-row">
               <input type="number" aria-label="工况系数 K_A" step={0.05} min={1} max={2.25} value={p.KA} onChange={(e) => set({ KA: Number(e.target.value) })} />
-              <button type="button" className="btn" onClick={onOpenKA}>查 K_A 表</button>
+              <button type="button" className="btn" onClick={onOpenKA}>查工况系数表</button>
             </div>
           </div>
           <CheckField label="要求自锁" checked={p.requireSelfLock} onChange={(requireSelfLock) => set({ requireSelfLock })} />
@@ -244,7 +244,7 @@ export function Inspector({ state, onChange, onOpenKA, className }: Props) {
             <div className="field-label"><TermText text="工况系数 K_A" /></div>
             <div className="ka-row">
               <input type="number" aria-label="工况系数 K_A" step={0.05} min={1} max={2.25} value={p.KA} onChange={(e) => set({ KA: Number(e.target.value) })} />
-              <button type="button" className="btn" onClick={onOpenKA}>查 K_A 表</button>
+              <button type="button" className="btn" onClick={onOpenKA}>查工况系数表</button>
             </div>
           </div>
         </section>
@@ -263,7 +263,7 @@ export function Inspector({ state, onChange, onOpenKA, className }: Props) {
           <SelectField
             label="性能等级"
             value={p.grade}
-            options={BOLT_GRADES.map((g) => ({ value: g.grade, label: `${g.grade}  σ_s=${g.sigmaS}` }))}
+            options={BOLT_GRADES.map((g) => ({ value: g.grade, label: `${g.grade}  屈服 ${g.sigmaS}` }))}
             onChange={(grade) => set({ grade })}
           />
           <CheckField label="控制预紧力" checked={p.controlled} onChange={(controlled) => set({ controlled })} />

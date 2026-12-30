@@ -1,6 +1,7 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { tokenizeTerms } from '../glossary/tokenize'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { GlossaryContext, GlossaryTerm } from '../glossary/terms'
+import { GlossaryUiContext, type GlossaryApi } from './glossaryContext'
+import { MathText } from './MathText'
 
 interface OpenTerm {
   term: GlossaryTerm
@@ -8,13 +9,6 @@ interface OpenTerm {
   y: number
   detail: boolean
 }
-
-interface GlossaryApi {
-  context: GlossaryContext
-  open: (term: GlossaryTerm, x: number, y: number) => void
-}
-
-const GlossaryContext = createContext<GlossaryApi | null>(null)
 
 export function GlossaryProvider({ context = 'any', children }: { context?: GlossaryContext; children: ReactNode }) {
   const [openTerm, setOpenTerm] = useState<OpenTerm | null>(null)
@@ -66,7 +60,7 @@ export function GlossaryProvider({ context = 'any', children }: { context?: Glos
   }, [openTerm])
 
   return (
-    <GlossaryContext.Provider value={api}>
+    <GlossaryUiContext.Provider value={api}>
       {children}
       {openTerm && (
         <div
@@ -78,12 +72,12 @@ export function GlossaryProvider({ context = 'any', children }: { context?: Glos
         >
           <div className="term-pop-head">
             <strong>{openTerm.term.name}</strong>
-            {openTerm.term.symbol && <span>{openTerm.term.symbol}</span>}
+            {openTerm.term.symbol && <span><MathText text={openTerm.term.symbol} /></span>}
             <button type="button" className="btn" onClick={() => setOpenTerm(null)}>
               关闭
             </button>
           </div>
-          <p>{openTerm.term.short}</p>
+          <p><MathText text={openTerm.term.short} /></p>
           {!openTerm.detail ? (
             <button type="button" className="btn primary" onClick={() => setOpenTerm({ ...openTerm, detail: true })}>
               查看详细解释与示例
@@ -91,47 +85,17 @@ export function GlossaryProvider({ context = 'any', children }: { context?: Glos
           ) : (
             <div className="term-pop-detail">
               <h3>详细解释</h3>
-              <p>{openTerm.term.detail}</p>
+              <p><MathText text={openTerm.term.detail} /></p>
               <h3>示例</h3>
-              <p>{openTerm.term.example}</p>
+              <p><MathText text={openTerm.term.example} /></p>
             </div>
           )}
         </div>
       )}
-    </GlossaryContext.Provider>
+    </GlossaryUiContext.Provider>
   )
 }
 
-export function TermText({ text }: { text: string }) {
-  const api = useContext(GlossaryContext)
-  const tokens = tokenizeTerms(text, api?.context ?? 'any')
-  return (
-    <>
-      {tokens.map((token, index) =>
-        token.term ? (
-          <button
-            key={`${token.text}-${index}`}
-            type="button"
-            className="term"
-            aria-label={`${token.text}，查看解释`}
-            title="单击或右键查看简短解释"
-            onClick={(event) => {
-              event.preventDefault()
-              event.stopPropagation()
-              api?.open(token.term!, event.clientX, event.clientY)
-            }}
-            onContextMenu={(event) => {
-              event.preventDefault()
-              event.stopPropagation()
-              api?.open(token.term!, event.clientX, event.clientY)
-            }}
-          >
-            {token.text}
-          </button>
-        ) : (
-          <span key={`${token.text}-${index}`}>{token.text}</span>
-        ),
-      )}
-    </>
-  )
+export function TermText({ text, mode = 'inline' }: { text: string; mode?: 'inline' | 'display' }) {
+  return <MathText text={text} mode={mode} />
 }

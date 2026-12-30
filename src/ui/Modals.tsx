@@ -16,6 +16,7 @@ import {
 } from '../engine/tables'
 import type { WorkbenchState } from '../engine/params'
 import { isBoltPart, isGearPart } from '../engine'
+import { MathText } from './MathText'
 import { TermText } from './TermText'
 
 interface KAProps {
@@ -106,7 +107,7 @@ export function StandardsModal({ state, onClose, onChange }: StdProps) {
         <div className="tabs">
           {TABS.map((t) => (
             <button key={t.id} type="button" className={`tab ${tab === t.id ? 'active' : ''}`} onClick={() => setTab(t.id)}>
-              {t.label}
+              <MathText text={t.label} interactive={false} />
             </button>
           ))}
         </div>
@@ -150,7 +151,7 @@ export function StandardsModal({ state, onClose, onChange }: StdProps) {
           )}
           {tab === 'ball' && (
             <table className="lookup">
-              <thead><tr><th>型号</th><th><TermText text="d₀" /></th><th><TermText text="P_h" /></th><th>D_w</th><th><TermText text="C_a / kN" /></th><th><TermText text="C_0a / kN" /></th></tr></thead>
+              <thead><tr><th>型号</th><th><TermText text="d₀" /></th><th><TermText text="P_h" /></th><th><TermText text="D_w" /></th><th><TermText text="C_a / kN" /></th><th><TermText text="C_0a / kN" /></th></tr></thead>
               <tbody>
                 {BALL_SCREW_SPECS.map((s) => (
                   <tr
@@ -166,7 +167,7 @@ export function StandardsModal({ state, onClose, onChange }: StdProps) {
           )}
           {tab === 'trap' && (
             <table className="lookup">
-              <thead><tr><th>标记</th><th>d</th><th>P</th><th>d₂</th><th>d₃</th></tr></thead>
+              <thead><tr><th>标记</th><th><TermText text="d" /></th><th>P</th><th><TermText text="d₂" /></th><th><TermText text="d₃" /></th></tr></thead>
               <tbody>
                 {TRAPEZOIDAL_SPECS.map((s) => (
                   <tr
@@ -202,7 +203,7 @@ export function StandardsModal({ state, onClose, onChange }: StdProps) {
           )}
           {tab === 'thread' && (
             <table className="lookup">
-              <thead><tr><th>规格</th><th>P</th><th>d₂</th><th>d₁</th><th>A_s / mm²</th></tr></thead>
+              <thead><tr><th>规格</th><th>P</th><th><TermText text="d₂" /></th><th><TermText text="d₁" /></th><th><TermText text="A_s / mm²" /></th></tr></thead>
               <tbody>
                 {METRIC_THREADS.map((t) => (
                   <tr
