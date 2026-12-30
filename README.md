@@ -19,7 +19,7 @@
 
 Windows 下载 `MechDesignWorkbench-Setup-1.0.0-x64.exe`，双击后按提示安装。
 
-macOS 下载对应芯片的磁盘映像：Apple 芯片用 `MechDesignWorkbench-1.0.0-arm64.dmg`，Intel 芯片用 `MechDesignWorkbench-1.0.0-x64.dmg`。打开后把“机械设计计算选型工作台”拖到“应用程序”。当前安装包未做开发者签名，首次打开时如果系统拦截，可在“系统设置 → 隐私与安全性”里选择仍要打开。
+macOS 下载对应芯片的磁盘映像：Apple 芯片用 `MechDesignWorkbench-1.0.0-arm64.dmg`，Intel 芯片用 `MechDesignWorkbench-1.0.0-x64.dmg`。打开后把 `MechDesignWorkbench` 拖到“应用程序”。窗口标题是“机械设计计算选型工作台”。当前安装包未做开发者签名，首次打开时如果系统拦截，可在“系统设置 → 隐私与安全性”里选择仍要打开。
 
 ## 开发
 
